@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
-const apiUrl = import.meta.env.VITE_API_URL;
+// import { apiClient } from "./api/client";
+import { getHealth } from "./api/health";
 export default function App() {
   const [loading, setLoading] = useState(true);
   const [result, setResult] = useState<string | null>(null);
@@ -9,10 +9,7 @@ export default function App() {
   useEffect(() => {
     const checkHealth = async () => {
       try {
-        const response = await axios.get(`${apiUrl}/api/health`, {
-          withCredentials: true,
-        });
-        const status = response.data.status;
+        const status = await getHealth();
         setResult(status);
       } catch (error) {
         console.error("Health check failed:", error);
