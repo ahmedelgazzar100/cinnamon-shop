@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-// import { apiClient } from "./api/client";
 import { getHealth } from "./api/health";
 export default function App() {
   const [loading, setLoading] = useState(true);

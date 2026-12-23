@@ -1,4 +1,5 @@
 import "dotenv/config";
+import db from "./db/pool.js";
 import express from "express";
 import cors from "cors";
 
@@ -16,7 +17,8 @@ app.use(
     maxAge: 600,
   }),
 );
-app.get("/api/health", (req, res) => {
+app.get("/api/health", async (req, res) => {
+  await db.query("SELECT 1");
   res.status(200).json({ status: "ok" });
 });
 
