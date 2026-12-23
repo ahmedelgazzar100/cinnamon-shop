@@ -2,6 +2,7 @@ import "dotenv/config";
 import db from "./db/pool.js";
 import express from "express";
 import cors from "cors";
+import { productsRouter } from "./routes/products.routes.js";
 
 const app = express();
 const port = process.env.PORT;
@@ -17,6 +18,8 @@ app.use(
     maxAge: 600,
   }),
 );
+app.use("/api/products", productsRouter);
+
 app.get("/api/health", async (req, res) => {
   await db.query("SELECT 1");
   res.status(200).json({ status: "ok" });
