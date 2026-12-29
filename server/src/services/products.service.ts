@@ -17,3 +17,12 @@ WHERE is_active = true
 ORDER BY id `);
   return result.rows;
 }
+
+export async function getProductById(id: number) {
+  const result = await db.query<Product>(
+    `SELECT  id, name, description, img, price, is_active, created_at
+    FROM products WHERE id = $1 AND is_active = true`,
+    [id],
+  );
+  return result.rows[0] ?? null;
+}
