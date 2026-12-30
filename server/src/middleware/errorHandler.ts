@@ -7,8 +7,6 @@ export function errorHandler(
   res: Response,
   next: NextFunction,
 ) {
-  // 1) لو AppError: رد بـ err.statusCode و err.message
-  // 2) غير كده: console.error(err) وارد بـ 500 ورسالة عامة
   if (err instanceof AppError) {
     res.status(err.statusCode).json({ error: { message: err.message } });
   } else {
