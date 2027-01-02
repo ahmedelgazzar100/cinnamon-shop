@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { getProducts } from "../api/products";
 import ProductCard from "../components/ProductCard";
 import type { Product } from "../types/product";
-export default function App() {
+export default function ProductsPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

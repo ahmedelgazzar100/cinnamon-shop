@@ -13,7 +13,7 @@ export async function getAllProducts() {
   const result =
     await db.query<Product>(`SELECT id, name, description, img, price, is_active, created_at
 FROM products
-WHERE is_active = true
+
 ORDER BY id `);
   return result.rows;
 }
